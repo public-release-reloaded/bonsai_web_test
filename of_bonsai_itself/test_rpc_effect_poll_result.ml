@@ -568,7 +568,7 @@ module%test [@name "Output_type.Last_ok_response[_with_details]"] _ = struct
 end
 
 module%test [@name "Output_type.Refresh_effect"] _ = struct
-  let%expect_test "refresh effect is available" =
+  let%expect_test "refresh effect_ is available" =
     let t = Poll_result.For_testing.create () in
     let refresh = Poll_result.get_output t ~output_type:Refresh_effect in
     Effect.Expert.handle_non_dom_event_exn refresh;
