@@ -743,8 +743,8 @@ let%expect_test "multiple polling_state_rpc" =
 
         let incoming t query =
           match Map.find t query with
-          | Some effect ->
-            let%bind.Effect result = effect in
+          | Some effect_ ->
+            let%bind.Effect result = effect_ in
             Effect.print_s ([%sexp_of: int Or_error.t] result)
           | None -> Effect.print_s [%message "Query does not exist in map" (query : int)]
         ;;
@@ -2252,7 +2252,7 @@ module%test [@name "Polling_state_rpc.poll"] _ = struct
     Deferred.unit
   ;;
 
-  let%expect_test "scheduling refresh effect" =
+  let%expect_test "scheduling refresh effect_" =
     let input_var = Bonsai.Var.create 1 in
     let computation =
       Rpc_effect.Polling_state_rpc.poll
@@ -2967,7 +2967,7 @@ module%test [@name "Rpc.poll"] _ = struct
     Deferred.unit
   ;;
 
-  let%expect_test "scheduling refresh effect" =
+  let%expect_test "scheduling refresh effect_" =
     let input_var = Bonsai.Var.create 1 in
     let computation =
       Rpc_effect.Rpc.poll
@@ -3618,7 +3618,7 @@ module%test [@name "Rpc.poll_until_ok"] _ = struct
     Deferred.unit
   ;;
 
-  let%expect_test "Even after stopping, if the refresh effect is scheduled, the rpc is \
+  let%expect_test "Even after stopping, if the refresh effect_ is scheduled, the rpc is \
                    sent again"
     =
     let input_var = Bonsai.Var.create 1 in
@@ -4166,7 +4166,7 @@ module%test [@name "Rpc.poll_until_condition_met"] _ = struct
     Deferred.unit
   ;;
 
-  let%expect_test "Even after stopping, if the refresh effect is scheduled, the rpc is \
+  let%expect_test "Even after stopping, if the refresh effect_ is scheduled, the rpc is \
                    sent again"
     =
     let { handle; set_query = _ } = create ~n:(Bonsai.return 2) () in

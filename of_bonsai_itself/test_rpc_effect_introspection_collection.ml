@@ -8,7 +8,7 @@ module State = Rpc_effect_protocol.State
 
 (* At a high level this module contains tests that show that "sending" certain rpc's
    results in the "correct" introspection state being enqueued for the devtool panel to
-   read. This happens for all the different kinds of rpcs available in rpc effect.
+   read. This happens for all the different kinds of rpcs available in rpc effect_.
 
    Additionally, this also tests what happens in "race-condition"-ey situations. (i.e.
    what happens if start/stop-recording happens in the middle/edges of other rpc's

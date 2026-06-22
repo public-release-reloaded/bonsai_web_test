@@ -496,8 +496,8 @@ module Handle_experimental = struct
 
   let inject ({ handle; _ } as t) callback =
     let r = last_result t in
-    let effect = callback r in
-    Bonsai_web.Driver.schedule_event handle effect
+    let effect_ = callback r in
+    Bonsai_web.Driver.schedule_event handle effect_
   ;;
 
   let advance_clock_by { bonsai_time_source; _ } span =
