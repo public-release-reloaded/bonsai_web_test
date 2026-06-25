@@ -11,7 +11,7 @@ build: [
   ["dune" "build" "-p" name "-j" jobs]
 ]
 depends: [
-  "ocaml" {>= "5.1.0"}
+  "ocaml" {>= "5.5.0"}
   "am_running_how_js"
   "async_durable"
   "async_js"
@@ -45,11 +45,11 @@ depends: [
   "versioned_polling_state_rpc"
   "virtual_dom"
   "dune"                        {>= "3.17.0"}
-  "js_of_ocaml"                 {>= "6.0.0"}
+  "js_of_ocaml" {>= "6.3.0"}
   "js_of_ocaml-ppx"             {>= "6.0.0"}
   "lambdasoup"                  {>= "0.6.3"}
   "re"                          {>= "1.8.0"}
-  "uri"                         {>= "3.0.0"}
+  "uri" {>= "4.4.0"}
 ]
 available: arch != "x86_32"
 synopsis: "A library for testing dynamic bonsai webapps, using Js_of_ocaml"
